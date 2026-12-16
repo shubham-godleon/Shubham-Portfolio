@@ -990,6 +990,35 @@ strong {
   font-size: 0.86rem;
   color: var(--text-2);
 }
+.awards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.award {
+  padding: 18px 18px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.award strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, var(--brand-1), var(--brand-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.award span {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  line-height: 1.45;
+}
 .quotes {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1224,6 +1253,9 @@ strong {
   }
   .quotes {
     grid-template-columns: 1fr;
+  }
+  .awards {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
