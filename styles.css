@@ -880,7 +880,7 @@ strong {
 }
 .mini-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 .mini {
@@ -906,6 +906,28 @@ strong {
 .mini h4 {
   font-size: 1rem;
 }
+.mini__code {
+  aspect-ratio: 16 / 9;
+  padding: 16px 18px !important;
+  border-bottom: 1px solid var(--border);
+  background: #0d0f15;
+  color: #e6e8f0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.9;
+}
+.t-warn {
+  color: var(--warn);
+}
+.mini-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.mini-head .link-arrow {
+  font-size: 0.9rem;
+}
 .mini p {
   font-size: 0.86rem;
   color: var(--text-2);
@@ -914,7 +936,7 @@ strong {
 /* ---------- Stack ---------- */
 .stack-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 .stack-card {
