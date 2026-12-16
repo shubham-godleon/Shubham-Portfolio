@@ -1019,6 +1019,68 @@ strong {
   color: var(--text-2);
   line-height: 1.45;
 }
+.lead {
+  align-items: flex-start;
+}
+.lead small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+.sub-eyebrow {
+  margin: 36px 0 12px;
+}
+.certs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.cert {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: transform 0.25s, border-color 0.25s;
+}
+.cert:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+.cert h4 {
+  font-size: 0.95rem;
+  line-height: 1.35;
+  flex: 1;
+}
+.cert__issuer {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.cert__issuer--hackerrank {
+  color: #1ba94c;
+  background: color-mix(in srgb, #1ba94c 14%, transparent);
+}
+.cert__issuer--coursera {
+  color: #2a73cc;
+  background: color-mix(in srgb, #2a73cc 16%, transparent);
+}
+[data-theme="dark"] .cert__issuer--coursera {
+  color: #6ea8ff;
+}
+.cert__date {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--text-3);
+}
 .quotes {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1254,7 +1316,8 @@ strong {
   .quotes {
     grid-template-columns: 1fr;
   }
-  .awards {
+  .awards,
+  .certs {
     grid-template-columns: repeat(2, 1fr);
   }
 }
