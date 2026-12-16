@@ -1,595 +1,446 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
+    <title>Shubham Kumar · Senior Software Engineer</title>
+    <meta
+      name="description"
+      content="Shubham Kumar is a senior backend engineer building workflow engines, billing platforms and event-driven data systems. Currently at Jisr, previously BNY."
+    />
+    <meta property="og:title" content="Shubham Kumar · Senior Software Engineer" />
+    <meta
+      property="og:description"
+      content="Backend and distributed systems engineer. Building Saathi, Gym Connect and GharLog on the side."
+    />
+    <meta property="og:image" content="./assets/profile-pic.png" />
+    <link rel="icon" href="./assets/profile-pic.png" />
+    <script>
+      document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("theme") || "dark",
+      );
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
   </head>
   <body>
-    <div id="nav-placeholder"></div>
-    <section id="profile">
-      <div class="section__pic-container profile-pic">
-        <img src="./assets/profile-pic.png" alt="profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I am</p>
-        <h1 class="title">Shubham Kumar</h1>
-        <p class="section__text__p2">Software Developer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-1"
-            onclick="
-              window.open('./assets/ShubhamKumar_TechnicalResume2026.pdf')
-            "
-          >
-            Download CV
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="nav" id="top">
+      <div class="nav__inner container">
+        <a href="#top" class="nav__logo"><span class="mono">~/</span>shubham</a>
+        <nav class="nav__links" id="nav-links">
+          <a href="#work">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#stack">Stack</a>
+          <a href="#writing">Writing</a>
+          <a href="./blog.html">Blog</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav__actions">
+          <button class="icon-btn theme-toggle" aria-label="Toggle colour theme" title="Toggle theme">
+            <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           </button>
-          <button class="btn btn-color-2" onclick="location.href = '#contact'">
-            Contact Info
+          <a class="btn btn--small btn--ghost hide-sm" href="./assets/ShubhamKumar_TechnicalResume2026.pdf" target="_blank" rel="noopener">Résumé</a>
+          <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="my linkedin"
-            class="icon"
-            onclick="
-              window.open(
-                'https://www.linkedin.com/in/shubham-kumar-83b39a168/',
-                '_blank',
-                'noopener, noreferrer',
-              )
-            "
-          />
-          <img
-            src="./assets/github.png"
-            alt="my github"
-            class="icon"
-            onclick="
-              window.open(
-                'https://github.com/shubham-godleon',
-                '_blank',
-                'noopener, noreferrer',
-              )
-            "
-          />
         </div>
       </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get to know more</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/about-pic.jpg"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>
-                4+ years <br />
-                Software Development
-              </p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>
-                B.Tech. Computer Engineering <br />
-                DTU 2022
-              </p>
-            </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero container">
+        <div class="hero__text">
+          <p class="pill"><span class="dot"></span>Senior Software Engineer at Jisr</p>
+          <h1 class="hero__title">
+            Hi, I'm Shubham.<br />
+            I build <span class="gradient-text">backend systems</span> that stay fast when the load isn't kind.
+          </h1>
+          <p class="hero__lead">
+            4+ years designing workflow engines, billing platforms and event-driven data pipelines
+            for enterprise products at Jisr and BNY. After hours I run
+            <strong>GODLEON LABS</strong>, where I ship mobile apps people actually use.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects">See what I'm building</a>
+            <a class="btn btn--ghost" href="./assets/ShubhamKumar_TechnicalResume2026.pdf" target="_blank" rel="noopener">Download résumé</a>
           </div>
-          <div class="text-container">
+          <div class="socials">
+            <a href="https://github.com/shubham-godleon" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/shubham-kumar-83b39a168/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" class="fill"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+            </a>
+            <a href="https://godleon.hashnode.dev" target="_blank" rel="noopener noreferrer" aria-label="Blog">
+              <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+            </a>
+            <a href="mailto:shubhamkumar190699@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="avatar">
+            <img src="./assets/profile-pic.png" alt="Shubham Kumar" width="800" height="800" />
+          </div>
+          <div class="terminal">
+            <div class="terminal__bar"><span></span><span></span><span></span><em>whoami.sh</em></div>
+            <pre><code><span class="t-muted">$</span> whoami
+<span class="t-key">role</span>     Senior Software Engineer
+<span class="t-key">focus</span>    workflows · billing · data
+<span class="t-key">stack</span>    Java · Ruby · Postgres · Kafka
+<span class="t-key">based</span>    India <span class="t-muted">(remote)</span>
+<span class="t-key">status</span>   <span class="t-ok">● shipping</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMPACT -->
+      <section class="container">
+        <ul class="stats reveal">
+          <li><strong>74%</strong><span>infra spend cut at BNY<br />($19M → $5M a year)</span></li>
+          <li><strong>&lt;1s</strong><span>approval wait for eligible<br />requests (was hours to days)</span></li>
+          <li><strong>2.1M</strong><span>tasks backfilled with exact<br />row-count parity</span></li>
+          <li><strong>500+</strong><span>enterprise customers on the<br />workflow engine I own</span></li>
+        </ul>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="work" class="section container">
+        <header class="section__head reveal">
+          <p class="eyebrow">01 · Experience</p>
+          <h2>Where I've done the work</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">Oct 2025 — Present</span>
+              <span class="job__loc">Remote</span>
+            </div>
+            <div class="job__card">
+              <div class="job__head">
+                <div class="logo-badge logo-badge--jisr">J</div>
+                <div>
+                  <h3>Senior Software Engineer</h3>
+                  <p class="job__co">Jisr · HR &amp; payroll SaaS</p>
+                </div>
+              </div>
+              <ul class="job__points">
+                <li>Own the <b>policy-driven approvals and workflow engine</b>: workflow versioning, priority-ordered conditional routing and a policy-engine integration serving 500+ enterprise customers.</li>
+                <li>Shipped auto-approve and auto-reject automation that took eligible approvals from <b>hours or days to under a second</b> across leave, finance and HR flows.</li>
+                <li>Cut DB round-trips by <b>~85%</b> on hot approval endpoints by removing N+1 patterns with bulk SQL, preloads and batched writes.</li>
+                <li>Ran an idempotent, dry-run-capable migration across <b>8,259 orgs in ~18 minutes</b>, and a 2.1M-task backfill on SQS workers with Redis counters and redelivery dedup.</li>
+                <li>Built a billing platform for 4,000+ organisations with atomic seat transfers, a 3-tier billing model and reconciliation that removed 95% of manual fixes.</li>
+              </ul>
+              <ul class="tags">
+                <li>Ruby on Rails</li><li>PostgreSQL</li><li>Redis</li><li>AWS SQS</li><li>Multi-tenant</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">Jul 2022 — May 2025</span>
+              <span class="job__loc">Pune</span>
+            </div>
+            <div class="job__card">
+              <div class="job__head">
+                <div class="logo-badge logo-badge--bny">BNY</div>
+                <div>
+                  <h3>Software Development Engineer II <span class="muted">· promoted from SDE I</span></h3>
+                  <p class="job__co">BNY · ODS Studio data platform</p>
+                </div>
+              </div>
+              <ul class="job__points">
+                <li>Led architecture of <b>ODS Studio</b>, a no-code data platform used by 50K+ employees, and drove a cost redesign that took annual spend from <b>$19M to $5M</b>.</li>
+                <li>Built 8+ Spring Boot microservices on Kafka-based pipelines ingesting 43K+ requests a day into a Postgres data lake with sub-second queries.</li>
+                <li>Replaced fragile ETL with versioned pipelines, lifting uptime from <b>96% to 99.5%</b> and cutting pipeline failures by 40%.</li>
+                <li>Built an MQ simulator that sped up developer testing by 60%; ranked <b>1st of 230</b> new-grad engineers in the Secure Code Warrior tournament.</li>
+              </ul>
+              <ul class="tags">
+                <li>Java 17</li><li>Spring Boot</li><li>Apache Kafka</li><li>PostgreSQL</li><li>Angular</li><li>AWS S3</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">May 2021 — Aug 2021</span>
+              <span class="job__loc">Remote</span>
+            </div>
+            <div class="job__card">
+              <div class="job__head">
+                <div class="logo-badge logo-badge--scb">SC</div>
+                <div>
+                  <h3>Software Engineering Intern</h3>
+                  <p class="job__co">Standard Chartered GBS</p>
+                </div>
+              </div>
+              <ul class="job__points">
+                <li>Built Grafana and Prometheus dashboards for ETL metrics that replaced Grafana Enterprise and cut monitoring costs by 60% for 80+ users.</li>
+                <li>Won 1st place in the Design Thinking challenge out of 16 intern teams.</li>
+              </ul>
+              <ul class="tags"><li>Python</li><li>Prometheus</li><li>Grafana</li><li>Oracle DB</li></ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section container">
+        <header class="section__head reveal">
+          <p class="eyebrow">02 · GODLEON LABS</p>
+          <h2>What I'm building now</h2>
+          <p class="section__sub">Full-stack products I design, build and ship end to end, from schema to store listing.</p>
+        </header>
+
+        <!-- Saathi -->
+        <article class="project reveal" style="--accent: #6c63ff">
+          <div class="project__body">
+            <p class="project__kind">Accessibility · Android &amp; iOS</p>
+            <h3 class="project__title">Saathi</h3>
+            <p class="project__tagline">Speak without words.</p>
             <p>
-              Currently, a Senior Backend Engineer at JISR. Graduated From Delhi
-              Technological University (Formerly DCE). A striving individual who
-              believes in meritocracy. Love System Design, Problem Solving and
-              Public Speaking. Hobbies include sketching, writing, cooking and
-              anime.
+              A free, offline AAC (augmentative and alternative communication) app for autistic and
+              non-verbal people and their caregivers. Tap a card to speak it aloud, long-press to edit,
+              or add your own with a photo and one-tap translation.
             </p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="arrow icon"
-        class="icon arrow"
-        onclick="location.href = '#experience'"
-      />
-    </section>
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Technologies</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Skills</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>HTML</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>CSS</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>JavaScript</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Angular</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>TypeScript</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C++</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>MySQL</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>SpringBoot</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Ruby on Rails</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>AWS</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Redis</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Postgres</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Datadog</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Splunk</h3>
-                </div>
-              </article>
+            <ul class="project__features">
+              <li>10 Indian languages with instant switching and native text-to-speech</li>
+              <li>Fully offline, no account and no backend, so it works anywhere and keeps data on the device</li>
+              <li>Custom cards with camera images, categories, and backup via export and import</li>
+              <li>Rebuilt from a 2020 web prototype into a production React Native app</li>
+            </ul>
+            <ul class="tags">
+              <li>React Native</li><li>Expo SDK 54</li><li>TypeScript</li><li>i18next</li><li>expo-speech</li><li>EAS Build</li>
+            </ul>
+            <div class="project__links">
+              <a class="btn btn--small btn--primary" href="https://github.com/shubham-godleon/saathi" target="_blank" rel="noopener noreferrer">View code</a>
             </div>
           </div>
-        </div>
-      </div>
-      <p class="section__text__p1">&&</p>
-      <h1 class="title">Work Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <img
-              src="./assets/jisr-logo.jpeg"
-              alt="jisr logo"
-              class="company-logo"
-            />
-            <h2 class="experience-sub-title">JISR</h2>
-            <h3>Senior Backend Engineer</h3>
-            <p>Oct 2025 - Present</p>
-          </div>
-          <div class="details-container">
-            <img
-              src="./assets/bny-mellon-logo.png"
-              alt="bny logo"
-              class="company-logo"
-            />
-            <h2 class="experience-sub-title">BNY</h2>
-            <h3>Software Development Engineer</h3>
-            <p>July 2022 - June 2025</p>
-          </div>
-          <div class="details-container">
-            <img
-              src="./assets/scb-logo.png"
-              alt="scb logo"
-              class="company-logo"
-            />
-            <h2 class="experience-sub-title">Standard Chartered</h2>
-            <h3>Software Development Intern</h3>
-            <p>May 2021 - July 2021</p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="arrow icon"
-        class="icon arrow"
-        onclick="location.href = '#projects'"
-      />
-    </section>
-    <section id="projects">
-      <p class="section__text__p1">Browse My</p>
-      <h1 class="title">Latest Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <!-- <div class="details-container color-container">
-                <div class="article-container">
-                    <img src="./assets/project-hackkerrank.png" alt="project 1" class="project-img">
-                </div>
-                <div class="experience-sub-title">Godleon Hackerrank</div>
-                <div class="btn-container">
-                    <button class="btn btn-color-1 project-btn" onclick="window.open('https://shubham-godleon.github.io/GodleoN-HackerranK/index.html' , '_blank', 'noopener, noreferrer')">Live Demo</button>
-                    <button class="btn btn-color-1 project-btn"
-                        onclick="window.open('https://github.com/shubham-godleon/GodleoN-HackerranK' , '_blank', 'noopener, noreferrer')">Github</button>
-                </div>
-            </div> -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/Saathi.png"
-                alt="project 2"
-                class="project-img"
-              />
-            </div>
-            <div class="experience-sub-title">Saathi for the Mute</div>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-1 project-btn"
-                onclick="
-                  window.open(
-                    'https://github.com/shubham-godleon/Saathi-for-the-Autistic-and-Mute',
-                    '_blank',
-                    'noopener, noreferrer',
-                  )
-                "
-              >
-                Live Demo
-              </button>
-              <button
-                class="btn btn-color-1 project-btn"
-                onclick="
-                  window.open(
-                    'https://github.com/shubham-godleon/Saathi-for-the-Autistic-and-Mute',
-                    '_blank',
-                    'noopener, noreferrer',
-                  )
-                "
-              >
-                Github
-              </button>
+          <div class="project__visual">
+            <div class="phone">
+              <img src="./assets/saathi-screen.jpg" alt="Saathi home screen with communication cards" loading="lazy" width="540" height="1200" />
             </div>
           </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/avengersmatch.png"
-                alt="project 3"
-                class="project-img"
-              />
-            </div>
-            <div class="experience-sub-title">Avengers Match</div>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-1 project-btn"
-                onclick="
-                  window.open(
-                    'https://avengersmatch.netlify.app/',
-                    '_blank',
-                    'noopener, noreferrer',
-                  )
-                "
-              >
-                Live Demo
-              </button>
-              <button
-                class="btn btn-color-1 project-btn"
-                onclick="
-                  window.open(
-                    'https://github.com/shubham-godleon/avengersmatch',
-                    '_blank',
-                    'noopener, noreferrer',
-                  )
-                "
-              >
-                Github
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/asciiArt.png"
-                alt="project 4"
-                class="project-img"
-              />
-            </div>
-            <div class="experience-sub-title">ASCII Art Generator</div>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-1 project-btn"
-                onclick="
-                  window.open(
-                    'https://generateasciiart.netlify.app/',
-                    '_blank',
-                    'noopener, noreferrer',
-                  )
-                "
-              >
-                Live Demo
-              </button>
-              <button
-                class="btn btn-color-1 project-btn"
-                onclick="
-                  window.open(
-                    'https://github.com/shubham-godleon/Ascii-Image-Generator',
-                    '_blank',
-                    'noopener, noreferrer',
-                  )
-                "
-              >
-                Github
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="arrow icon"
-        class="icon arrow"
-        onclick="location.href = '#positions'"
-      />
-    </section>
-    <section id="positions">
-      <p class="section__text__p1">Presenting My</p>
-      <h1 class="title">Leadership Roles</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/Founder.png"
-                alt="founder"
-                class="position-img intern"
-              />
-            </div>
-            <div class="experience-sub-title">Intern Prep</div>
-            <h2>Founder and President</h2>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/invictus.png"
-                alt="president"
-                class="position-img invictus"
-              />
-            </div>
-            <div class="experience-sub-title">Technical Council DTU</div>
-            <h2>President</h2>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/IEEE.png"
-                alt="vicechairperson"
-                class="position-img ieee"
-              />
-            </div>
-            <div class="experience-sub-title">IEEE Student Branch DTU</div>
-            <h2>Vice-Chairperson</h2>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="arrow icon"
-        class="icon arrow"
-        onclick="location.href = '#testimonials'"
-      />
-    </section>
-    <section id="testimonials">
-      <p class="section__text__p1">What People Say</p>
-      <h1 class="title">Testimonials</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container testimonial-card">
-            <p class="testimonial-quote">
-              "Shubham is an exceptional engineer with strong problem-solving
-              skills and a deep understanding of data structures, algorithms,
-              and system design. He breaks down complex problems with clarity
-              and precision, consistently delivering clean, scalable, and
-              maintainable solutions — a dependable teammate who thrives under
-              pressure."
+        </article>
+
+        <!-- Gym Connect -->
+        <article class="project project--flip reveal" style="--accent: #ff6b3d">
+          <div class="project__body">
+            <p class="project__kind">Social fitness · Mobile + API</p>
+            <h3 class="project__title">Gym Connect</h3>
+            <p class="project__tagline">Your PRs, your friends, one leaderboard.</p>
+            <p>
+              A social app for lifters to log personal records per machine, follow friends, and compete
+              on live leaderboards. A Spring Boot API sits behind an Expo app, with Supabase for realtime
+              data and Firebase for push.
             </p>
-            <h3 class="testimonial-name">Rohit N.</h3>
-            <p class="testimonial-role">SDE-II @ Amazon, ex-Oracle, DTU '22</p>
+            <ul class="project__features">
+              <li>Per-machine PR tracking with weight, reps and full history</li>
+              <li>Realtime friends feed and leaderboards over Supabase subscriptions</li>
+              <li>Push alerts for friend check-ins and PR milestones via Firebase Cloud Messaging</li>
+              <li>Email, Google and Facebook sign-in with JWT-secured REST endpoints</li>
+            </ul>
+            <ul class="tags">
+              <li>React Native</li><li>Redux Toolkit</li><li>Spring Boot 3</li><li>Spring Security + JWT</li><li>PostgreSQL</li><li>Supabase</li><li>Firebase</li>
+            </ul>
+            <div class="project__links">
+              <a class="btn btn--small btn--primary" href="https://github.com/shubham-godleon/gym-connect" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
           </div>
-          <div class="details-container color-container testimonial-card">
-            <p class="testimonial-quote">
-              "Shubham worked with our team as an intern and was very
-              hardworking, bringing creative solutions to the problems on the
-              table. He blended well with the team and was always eager to
-              learn, accomplishing great work in a short span of time."
+          <div class="project__visual">
+            <div class="phone phone--mock gc">
+              <div class="mock__status"><span>9:41</span><span>●●●</span></div>
+              <p class="mock__h">Rankings</p>
+              <div class="gc__chips"><span class="on">Bench</span><span>Squat</span><span>Deadlift</span></div>
+              <div class="gc__podium">
+                <div class="p2"><b>Aman</b><i>110 kg</i><span>2</span></div>
+                <div class="p1"><b>You</b><i>120 kg</i><span>1</span></div>
+                <div class="p3"><b>Riya</b><i>95 kg</i><span>3</span></div>
+              </div>
+              <ul class="gc__list">
+                <li><span>4</span>Karan<em>90 kg × 5</em></li>
+                <li><span>5</span>Neha<em>85 kg × 6</em></li>
+                <li><span>6</span>Dev<em>80 kg × 8</em></li>
+              </ul>
+              <div class="gc__toast">🔥 New PR! Bench 120 kg × 3</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- GharLog -->
+        <article class="project reveal" style="--accent: #18b48a">
+          <div class="project__body">
+            <p class="project__kind">Home management · Mobile + API</p>
+            <h3 class="project__title">GharLog</h3>
+            <p class="project__tagline">The whole household, in one log.</p>
+            <p>
+              A shared home-management app for families. It tracks product warranties, recurring home
+              reminders, daily services like the maid or milk delivery, and pet care including
+              vaccination schedules, with every family member logging in under their own name.
             </p>
-            <h3 class="testimonial-name">Shubham Sinha</h3>
-            <p class="testimonial-role">
-              Performance Lead @ Sanofi, ex-Standard Chartered
-            </p>
+            <ul class="project__features">
+              <li>Warranty vault with expiry alerts before coverage runs out</li>
+              <li>Pet profiles with vaccination and care reminders</li>
+              <li>Real-time multi-member logging with attribution: who did what, and when</li>
+              <li>A nightly 9 PM sweep that flags any service nobody logged</li>
+            </ul>
+            <ul class="tags">
+              <li>React Native</li><li>Spring Boot</li><li>PostgreSQL</li><li>Supabase</li><li>JWT auth</li>
+            </ul>
+            <div class="project__links">
+              <a class="btn btn--small btn--primary" href="https://github.com/shubham-godleon/GharLog" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
+          </div>
+          <div class="project__visual">
+            <div class="phone phone--mock gl">
+              <div class="mock__status"><span>9:41</span><span>●●●</span></div>
+              <p class="mock__h">Today at home</p>
+              <div class="gl__card">
+                <p class="gl__label">Daily services</p>
+                <div class="gl__row"><span>🧹 Maid</span><em class="ok">Logged · Mom 8:10</em></div>
+                <div class="gl__row"><span>🥛 Milk</span><em class="ok">Logged · You 7:02</em></div>
+                <div class="gl__row"><span>🍳 Cook</span><em class="warn">Not logged</em></div>
+              </div>
+              <div class="gl__card">
+                <p class="gl__label">Coming up</p>
+                <div class="gl__row"><span>🐶 Bruno · Rabies shot</span><em>in 3 days</em></div>
+                <div class="gl__row"><span>❄️ AC warranty</span><em class="warn">ends in 12 days</em></div>
+                <div class="gl__row"><span>💧 RO filter change</span><em>next week</em></div>
+              </div>
+              <div class="gl__card">
+                <p class="gl__label">Shopping list · shared</p>
+                <div class="gl__row"><span>☐ Atta 5 kg</span><em>added by Dad</em></div>
+                <div class="gl__row"><span>☑ Dog food</span><em class="ok">bought</em></div>
+              </div>
+              <div class="gl__tabs"><span class="on">Home</span><span>Services</span><span>Warranties</span><span>Pets</span></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="mini-projects reveal">
+          <p class="eyebrow">Earlier experiments</p>
+          <div class="mini-grid">
+            <a class="mini" href="https://avengersmatch.netlify.app/" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/thumbs/avengersmatch.jpg" alt="" loading="lazy" />
+              <div><h4>Avengers Match</h4><p>Memory card game in vanilla JS.</p></div>
+            </a>
+            <a class="mini" href="https://generateasciiart.netlify.app/" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/thumbs/asciiart.jpg" alt="" loading="lazy" />
+              <div><h4>ASCII Art Generator</h4><p>Turns any image into ASCII art in the browser.</p></div>
+            </a>
+            <a class="mini" href="https://github.com/shubham-godleon/Saathi-for-the-Autistic-and-Mute" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/thumbs/saathi-web.jpg" alt="" loading="lazy" />
+              <div><h4>Saathi (2020 web)</h4><p>The original web prototype that became Saathi.</p></div>
+            </a>
           </div>
         </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="arrow icon"
-        class="icon arrow"
-        onclick="location.href = '#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">To Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/insta.png"
-            alt="insta icon"
-            class="icon contact-icon insta-icon"
-          />
-          <p>
-            <a
-              href="https://www.instagram.com/go.d.leon/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Instagram</a
-            >
-          </p>
+      </section>
+
+      <!-- STACK -->
+      <section id="stack" class="section container">
+        <header class="section__head reveal">
+          <p class="eyebrow">03 · Toolbox</p>
+          <h2>What I reach for</h2>
+        </header>
+        <div class="stack-grid reveal">
+          <div class="stack-card"><h4>Languages</h4><p>Java · Ruby · C++ · Go · Python · TypeScript</p></div>
+          <div class="stack-card"><h4>Backend</h4><p>Spring Boot · Ruby on Rails · REST API design · Microservices · Event-driven systems</p></div>
+          <div class="stack-card"><h4>Data &amp; messaging</h4><p>PostgreSQL · MySQL · Redis · Apache Kafka · AWS SQS · Supabase</p></div>
+          <div class="stack-card"><h4>Cloud &amp; ops</h4><p>AWS · Datadog · Splunk · Grafana · Prometheus · Firebase</p></div>
+          <div class="stack-card"><h4>Mobile &amp; web</h4><p>React Native · Expo · Redux Toolkit · Angular · HTML &amp; CSS</p></div>
+          <div class="stack-card"><h4>How I work</h4><p>System design · Idempotent migrations · Incident response · 100+ PRs reviewed · Docs that onboard people</p></div>
         </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p>
-            <a
-              href="mailto:shubhamkumar190699@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              >shubhamkumar190699@gmail.com</a
-            >
-          </p>
+      </section>
+
+      <!-- LEADERSHIP + TESTIMONIALS -->
+      <section class="section container">
+        <header class="section__head reveal">
+          <p class="eyebrow">04 · Beyond the code</p>
+          <h2>Leadership and what people say</h2>
+        </header>
+        <div class="lead-grid reveal">
+          <div class="lead"><img src="./assets/thumbs/founder.png" alt="" loading="lazy" /><div><h4>Founder &amp; President</h4><p>Intern Prep</p></div></div>
+          <div class="lead"><img src="./assets/thumbs/invictus.png" alt="" loading="lazy" /><div><h4>President</h4><p>Technical Council, DTU</p></div></div>
+          <div class="lead"><img src="./assets/thumbs/ieee.png" alt="" loading="lazy" /><div><h4>Vice-Chairperson</h4><p>IEEE Student Branch, DTU</p></div></div>
         </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="linkedin icon"
-            class="icon contact-icon"
-          />
-          <p>
-            <a
-              href="https://www.linkedin.com/in/shubham-kumar-83b39a168/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Linkedin</a
-            >
-          </p>
+        <div class="quotes">
+          <figure class="quote reveal">
+            <blockquote>
+              Shubham is an exceptional engineer with strong problem-solving skills and a deep
+              understanding of data structures, algorithms, and system design. He breaks down complex
+              problems with clarity and precision, consistently delivering clean, scalable, and
+              maintainable solutions. A dependable teammate who thrives under pressure.
+            </blockquote>
+            <figcaption><b>Rohit N.</b><span>SDE-II @ Amazon, ex-Oracle, DTU '22</span></figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <blockquote>
+              Shubham worked with our team as an intern and was very hardworking, bringing creative
+              solutions to the problems on the table. He blended well with the team and was always
+              eager to learn, accomplishing great work in a short span of time.
+            </blockquote>
+            <figcaption><b>Shubham Sinha</b><span>Performance Lead @ Sanofi, ex-Standard Chartered</span></figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
-    <div id="footer-placeholder"></div>
+      </section>
+
+      <!-- WRITING -->
+      <section id="writing" class="section container">
+        <header class="section__head section__head--row reveal">
+          <div>
+            <p class="eyebrow">05 · Writing</p>
+            <h2>Notes on system design</h2>
+          </div>
+          <a class="link-arrow" href="./blog.html">All posts →</a>
+        </header>
+        <div class="posts reveal">
+          <a class="post" href="https://godleon.hashnode.dev/designing-a-library-management-system-lld-database-schema-design" target="_blank" rel="noopener noreferrer">
+            <span class="post__date">June 2026</span>
+            <h4>Designing a Library Management System: LLD database schema design</h4>
+            <p>Identifying entities, modelling relationships and building a clean, scalable schema for a classic interview problem.</p>
+          </a>
+          <a class="post" href="https://godleon.hashnode.dev/introduction-to-database-schema-design" target="_blank" rel="noopener noreferrer">
+            <span class="post__date">Oct 2025</span>
+            <h4>Introduction to database schema design</h4>
+            <p>What interviewers look for: entities, relationships, indexing, normalisation and constraints.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section container">
+        <div class="cta reveal">
+          <p class="eyebrow">06 · Contact</p>
+          <h2>Have a hard backend problem? Let's talk.</h2>
+          <p>I'm always happy to chat about distributed systems, workflow engines, or the apps I'm building.</p>
+          <div class="hero__cta center">
+            <a class="btn btn--primary" href="mailto:shubhamkumar190699@gmail.com">shubhamkumar190699@gmail.com</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/shubham-kumar-83b39a168/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn--ghost" href="https://www.instagram.com/go.d.leon/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <p>© <span id="year">2026</span> Shubham Kumar · GODLEON LABS</p>
+      <p class="mono muted">B.Tech Computer Engineering, Delhi Technological University '22</p>
+    </footer>
+
     <script src="script.js"></script>
   </body>
 </html>

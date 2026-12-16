@@ -1,59 +1,70 @@
-function toggleMenu() {
-    const icon = document.querySelector(".hamburger-icon");
-    const menu = document.querySelector(".menu-links");
-    menu.classList.toggle("open");
-    icon.classList.toggle("open");
-}
+(function () {
+  const root = document.documentElement;
 
-function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
+  // Theme
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
-    document.querySelectorAll(".theme-toggle").forEach((btn) => {
-        btn.textContent = theme === "dark" ? "☀️" : "🌙";
-    });
-}
+  }
+  document.querySelectorAll(".theme-toggle").forEach((btn) =>
+    btn.addEventListener("click", () =>
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"),
+    ),
+  );
 
-function initTheme() {
-    const saved = localStorage.getItem("theme");
-    applyTheme(saved || "light");
+  // Mobile menu
+  const menuBtn = document.querySelector(".menu-toggle");
+  const links = document.getElementById("nav-links");
+  if (menuBtn && links) {
+    const setOpen = (open) => {
+      links.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+    };
+    menuBtn.addEventListener("click", () => setOpen(!links.classList.contains("open")));
+    links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  }
 
-    document.querySelectorAll(".theme-toggle").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const current = document.documentElement.getAttribute("data-theme");
-            applyTheme(current === "dark" ? "light" : "dark");
-        });
-    });
-}
+  // Nav border on scroll
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav && nav.classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-function initScrollReveal() {
-    const targets = document.querySelectorAll("section, footer");
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("revealed");
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.15 });
+  // Reveal on scroll
+  const targets = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("revealed");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+  } else {
+    targets.forEach((t) => t.classList.add("revealed"));
+  }
 
-    targets.forEach((target) => {
-        target.classList.add("reveal");
-        observer.observe(target);
-    });
-}
+  // Active nav link
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const navLinks = [...document.querySelectorAll('.nav__links a[href^="#"]')];
+  if (sections.length && navLinks.length && "IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          navLinks.forEach((a) =>
+            a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id),
+          );
+        }),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
 
-async function loadPartial(placeholderId, url) {
-    const placeholder = document.getElementById(placeholderId);
-    if (!placeholder) return;
-    const response = await fetch(url);
-    placeholder.outerHTML = await response.text();
-}
-
-document.addEventListener("DOMContentLoaded", async () => {
-    await Promise.all([
-        loadPartial("nav-placeholder", "./partials/nav.html"),
-        loadPartial("footer-placeholder", "./partials/footer.html"),
-    ]);
-    initTheme();
-    initScrollReveal();
-});
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+})();
