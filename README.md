@@ -1,6 +1,6 @@
 # Shubham Kumar · Portfolio
 
-Personal site: experience, GODLEON LABS projects (Saathi, Gym Connect, GharLog), writing and contact.
+Personal site: experience, projects (Saathi, Gym Connect, HR Assistant), writing and contact.
 
 Plain HTML, CSS and JavaScript with no build step. To preview locally:
 

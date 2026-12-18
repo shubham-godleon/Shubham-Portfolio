@@ -824,6 +824,35 @@ strong {
   font-weight: 600;
 }
 
+.hr {
+  background: linear-gradient(180deg, #1c1508, #0d0e12 45%);
+  gap: 8px;
+}
+.hr__msg {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 8px 10px;
+  border-radius: 12px 12px 12px 4px;
+  background: rgba(255, 255, 255, 0.07);
+  line-height: 1.45;
+}
+.hr__msg i {
+  opacity: 0.6;
+}
+.hr__msg--me {
+  align-self: flex-end;
+  border-radius: 12px 12px 4px 12px;
+  background: #f5a524;
+  color: #1a1204;
+  font-weight: 500;
+}
+.hr__tool {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: #f5a524;
+  opacity: 0.85;
+}
 .gl {
   background: linear-gradient(180deg, #0a1a15, #0c0f12 50%);
 }
@@ -915,6 +944,9 @@ strong {
   font-family: var(--mono);
   font-size: 0.72rem;
   line-height: 1.9;
+}
+.mini__gl {
+  background: linear-gradient(180deg, #0a1a15, #0c0f12) !important;
 }
 .t-warn {
   color: var(--warn);
